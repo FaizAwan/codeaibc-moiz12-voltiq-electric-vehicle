@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>VOLTIQ — Electric Vehicles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Sora:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#05090c;--panel:#0a1218;--panel2:#0d1820;--line:rgba(0,229,255,.18);--cyan:#00e5ff;--lime:#b6ff2e;--text:#eef7f9;--muted:#93a8b1;--radius:20px}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Sora,sans-serif;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select{min-height:44px;font:inherit}
+.mono{font-family:"JetBrains Mono",monospace}
+h1,h2,h3,.display{font-family:Unbounded,sans-serif;line-height:1.08}
+.wrap{max-width:1280px;margin:0 auto;padding:0 22px}
+section{padding:96px 0;position:relative}
+.eyebrow{font-family:"JetBrains Mono",monospace;color:var(--cyan);letter-spacing:.28em;font-size:11px;text-transform:uppercase;margin-bottom:16px}
+.eyebrow::before{content:"▸ "}
+.sec-head{max-width:720px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(30px,5vw,52px);font-weight:800}
+.sec-head h2 em{font-style:normal;color:var(--cyan)}
+.sec-head p{color:var(--muted);margin-top:16px;line-height:1.7;font-weight:300}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--cyan);color:#02141a;font-weight:700;padding:14px 28px;border-radius:999px;border:0;cursor:pointer;transition:.25s;font-size:15px}
+.btn:hover{background:var(--lime);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.35)}
+.btn.ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+/* NAV */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px 26px;background:linear-gradient(180deg,rgba(5,9,12,.88),transparent);backdrop-filter:blur(6px)}
+.logo{font-family:Unbounded;font-weight:800;letter-spacing:.14em;font-size:20px}
+.logo b{color:var(--cyan)}
+.logo span{display:block;font-family:"JetBrains Mono";font-size:8px;letter-spacing:.42em;color:var(--muted);font-weight:400;margin-top:2px}
+.nav-links{display:flex;gap:30px;font-size:14px;color:#cfe2e8}
+.nav-links a{padding:10px 2px}
+.nav-links a:hover{color:var(--cyan)}
+.nav-cta{background:var(--lime);color:#101a02;font-weight:700;padding:11px 22px;border-radius:999px;font-size:14px}
+.burger{display:none;background:none;border:1px solid var(--line);color:#fff;border-radius:10px;width:46px;font-size:20px;cursor:pointer}
+/* HERO */
+.hero{min-height:100svh;position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:0}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% center;transform:scale(1.06);transition:transform .6s ease-out}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,9,12,.92) 0%,rgba(5,9,12,.55) 42%,transparent 72%),linear-gradient(0deg,var(--bg) 2%,transparent 34%)}
+.hero-inner{position:relative;z-index:2;padding:130px 26px 0;max-width:1280px;margin:0 auto;width:100%}
+.hero-tag{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:rgba(0,229,255,.07);padding:8px 16px;border-radius:999px;font-family:"JetBrains Mono";font-size:11px;letter-spacing:.2em;color:var(--cyan)}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--lime);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(182,255,46,.55)}100%{box-shadow:0 0 0 12px rgba(182,255,46,0)}}
+.hero h1{font-size:clamp(42px,8.4vw,104px);font-weight:800;margin:22px 0 6px;text-transform:uppercase}
+.hero h1 .thin{display:block;font-weight:400;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.75)}
+.hero h1 .glow{color:var(--cyan);text-shadow:0 0 34px rgba(0,229,255,.55)}
+.hero-sub{max-width:470px;color:#c3d5db;line-height:1.75;font-weight:300;margin:18px 0 30px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.hud{position:relative;z-index:2;margin:56px auto 0;width:100%;max-width:1280px;padding:0 26px 30px}
+.hud-strip{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:18px;background:rgba(8,16,22,.72);backdrop-filter:blur(14px);overflow:hidden}
+.hud-cell{padding:20px 24px;border-right:1px solid var(--line)}
+.hud-cell:last-child{border-right:0}
+.hud-cell .num{font-family:Unbounded;font-size:clamp(22px,3.4vw,36px);font-weight:800}
+.hud-cell .num i{font-style:normal;color:var(--cyan);font-size:.55em}
+.hud-cell .lbl{font-family:"JetBrains Mono";font-size:10px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase;margin-top:6px}
+.batt{height:6px;background:rgba(255,255,255,.12);border-radius:99px;margin-top:12px;overflow:hidden}
+.batt i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--lime));border-radius:99px;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+/* MARQUEE */
+.marquee{border-block:1px solid var(--line);padding:18px 0;overflow:hidden;white-space:nowrap;background:#070e13}
+.marquee-track{display:inline-block;animation:scroll 26s linear infinite;font-family:Unbounded;font-size:15px;letter-spacing:.18em;color:#5f7c88}
+.marquee-track b{color:var(--cyan);font-weight:600}
+@keyframes scroll{to{transform:translateX(-50%)}}
+/* MODELS */
+.model-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.mtab{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:13px 26px;border-radius:999px;cursor:pointer;font-weight:600;transition:.25s}
+.mtab.active{background:var(--cyan);color:#02141a;border-color:var(--cyan)}
+.stage{display:grid;grid-template-columns:1.65fr 1fr;border:1px solid var(--line);border-radius:26px;overflow:hidden;background:var(--panel)}
+.stage-img{position:relative;min-height:420px}
+.stage-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s,transform 6s}
+.stage-img img.on{opacity:1;transform:scale(1.04)}
+.stage-badge{position:absolute;top:20px;left:20px;z-index:2;background:rgba(5,9,12,.75);border:1px solid var(--line);padding:9px 16px;border-radius:999px;font-family:"JetBrains Mono";font-size:11px;letter-spacing:.18em;color:var(--lime)}
+.stage-info{padding:38px 36px;display:flex;flex-direction:column}
+.stage-info h3{font-size:34px;font-weight:800}
+.stage-info .type{color:var(--cyan);font-family:"JetBrains Mono";font-size:11px;letter-spacing:.26em;text-transform:uppercase;margin:8px 0 16px}
+.stage-info>p{color:var(--muted);line-height:1.7;font-weight:300;font-size:15px}
+.spec{margin-top:20px}
+.spec-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px}
+.spec-row b{font-family:"JetBrains Mono";color:var(--cyan)}
+.bar{height:5px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--lime));border-radius:99px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.price-row{margin-top:auto;padding-top:22px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.price-row small{display:block;color:var(--muted);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.price-row .price{font-family:Unbounded;font-size:23px;font-weight:800;color:var(--lime)}
+/* LAB */
+.lab{background:radial-gradient(900px 480px at 85% 0%,rgba(0,229,255,.12),transparent 60%),#070e13;border-block:1px solid var(--line)}
+.lab-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:34px;align-items:stretch}
+.lab-panel{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:34px}
+.slider-block{margin-bottom:30px}
+.slider-block label{display:flex;justify-content:space-between;font-size:14px;margin-bottom:12px}
+.slider-block label b{font-family:"JetBrains Mono";color:var(--cyan)}
+input[type=range]{-webkit-appearance:none;width:100%;height:44px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--cyan) var(--fill,50%),rgba(255,255,255,.14) var(--fill,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:5px solid var(--cyan);margin-top:-10px;box-shadow:0 0 18px rgba(0,229,255,.7)}
+input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:rgba(255,255,255,.14)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:5px solid var(--cyan)}
+.charger-btns{display:flex;gap:10px;flex-wrap:wrap}
+.chg{flex:1;min-width:96px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:14px;padding:13px 8px;cursor:pointer;font-weight:600;font-size:14px}
+.chg small{display:block;font-family:"JetBrains Mono";font-size:11px;color:var(--cyan);margin-top:3px}
+.chg.active{border-color:var(--lime);color:#fff;background:rgba(182,255,46,.08)}
+.ring-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px}
+.ring{position:relative;width:230px;height:230px}
+.ring svg{transform:rotate(-90deg)}
+.ring .track{fill:none;stroke:rgba(255,255,255,.1);stroke-width:13}
+.ring .prog{fill:none;stroke:url(#grad);stroke-width:13;stroke-linecap:round;transition:stroke-dashoffset .7s}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-center .pct{font-family:Unbounded;font-size:48px;font-weight:800}
+.ring-center small{font-family:"JetBrains Mono";letter-spacing:.24em;color:var(--muted);font-size:10px;text-transform:uppercase}
+.lab-out{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;width:100%;margin-top:18px}
+.out-cell{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px 10px}
+.out-cell b{display:block;font-family:Unbounded;font-size:19px;color:var(--lime)}
+.out-cell span{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+/* INTERIOR */
+.interior{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line)}
+.interior img{width:100%;height:min(72vh,640px);object-fit:cover}
+.hotspot{position:absolute;width:40px;height:40px;border-radius:50%;border:2px solid var(--cyan);background:rgba(0,229,255,.22);color:#fff;font-weight:700;cursor:pointer;animation:pulse 2s infinite;z-index:3}
+.hotspot:hover,.hotspot.active{background:var(--cyan);color:#02141a}
+.hot-card{position:absolute;left:22px;bottom:22px;z-index:4;max-width:360px;background:rgba(6,12,17,.88);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:18px;padding:22px}
+.hot-card h3{font-size:19px;margin-bottom:8px;color:var(--cyan)}
+.hot-card p{color:#c3d5db;font-size:14px;line-height:1.65;font-weight:300}
+/* CONFIGURATOR */
+.config-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:34px}
+.opt-group{margin-bottom:30px}
+.opt-group>h4{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.opts{display:flex;gap:10px;flex-wrap:wrap}
+.opt{background:var(--panel);border:1px solid var(--line);color:#cfe2e8;border-radius:14px;padding:13px 20px;cursor:pointer;font-weight:600;font-size:14px;transition:.2s}
+.opt small{display:block;color:var(--muted);font-weight:400;font-size:12px;margin-top:2px}
+.opt.active{border-color:var(--cyan);background:rgba(0,229,255,.1);color:#fff}
+.swatches{display:flex;gap:12px}
+.swatch{width:48px;height:48px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0}
+.swatch.active{border-color:#fff;transform:scale(1.12)}
+.summary{background:linear-gradient(160deg,#0c1a23,#081118);border:1px solid var(--line);border-radius:24px;padding:34px;height:fit-content;position:sticky;top:96px}
+.summary h3{font-size:22px;margin-bottom:20px}
+.sum-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px dashed rgba(255,255,255,.1);font-size:14px;color:#c3d5db}
+.sum-row b{font-family:"JetBrains Mono";color:#fff;font-weight:400}
+.sum-total{display:flex;justify-content:space-between;align-items:center;padding-top:20px}
+.sum-total span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.sum-total b{font-family:Unbounded;font-size:26px;color:var(--lime)}
+.summary .btn{width:100%;justify-content:center;margin-top:22px}
+.summary small.note{display:block;text-align:center;color:var(--muted);margin-top:12px;font-size:12px}
+/* NETWORK */
+.net-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.net-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px;transition:.25s}
+.net-card:hover{border-color:var(--cyan);transform:translateY(-4px)}
+.net-card .bolt{font-size:26px;color:var(--lime)}
+.net-card h3{font-size:18px;margin:14px 0 6px}
+.net-card p{color:var(--muted);font-size:13.5px;line-height:1.6;font-weight:300}
+.net-card .kw{font-family:"JetBrains Mono";color:var(--cyan);font-size:12px;margin-top:14px;display:block}
+/* BOOKING */
+.book{background:radial-gradient(800px 460px at 10% 100%,rgba(182,255,46,.1),transparent 60%),#070e13;border-block:1px solid var(--line)}
+.book-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:start}
+.book-points{list-style:none;margin-top:8px}
+.book-points li{display:flex;gap:14px;padding:15px 0;border-bottom:1px dashed rgba(255,255,255,.1);color:#c3d5db;font-weight:300;line-height:1.6}
+.book-points li b{color:var(--lime);font-family:"JetBrains Mono"}
+form{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:34px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.field input,.field select{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:#fff;padding:13px 16px;outline:none}
+.field input:focus,.field select:focus{border-color:var(--cyan)}
+form .btn{width:100%;justify-content:center}
+.slip{display:none;margin-top:20px;border:1.5px dashed var(--lime);border-radius:16px;padding:22px;background:rgba(182,255,46,.05)}
+.slip.show{display:block;animation:pop .4s}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.slip h4{color:var(--lime);font-family:Unbounded;font-size:16px;margin-bottom:12px}
+.slip p{font-family:"JetBrains Mono";font-size:13px;line-height:1.9;color:#d8e8ec;white-space:pre-line}
+.slip .btn{margin-top:16px;padding:11px 22px;font-size:14px}
+/* FAQ + FOOTER */
+.faq{max-width:820px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:22px 4px;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--cyan);font-size:24px;font-weight:300}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);line-height:1.75;padding:0 4px 24px;font-weight:300}
+footer{border-top:1px solid var(--line);padding:56px 0 40px;background:#04070a}
+.foot{display:flex;justify-content:space-between;gap:34px;flex-wrap:wrap}
+.foot p{color:var(--muted);font-size:14px;line-height:1.7;font-weight:300;max-width:320px;margin-top:14px}
+.foot h5{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--cyan);margin-bottom:16px}
+.foot ul{list-style:none}
+.foot li{margin-bottom:11px}
+.foot li a{color:#c3d5db;font-size:14px;padding:4px 0;display:inline-block}
+.foot li a:hover{color:var(--cyan)}
+.copy{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:#5f7c88;font-size:13px;font-family:"JetBrains Mono"}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media(max-width:900px){
+ .nav-links{display:none;position:absolute;top:74px;right:18px;flex-direction:column;background:#0a141b;border:1px solid var(--line);border-radius:16px;padding:16px 24px;gap:6px}
+ .nav-links.open{display:flex}
+ .burger{display:block}
+ .nav-cta{display:none}
+ section{padding:66px 0}
+ .stage,.lab-grid,.config-grid,.book-grid{grid-template-columns:1fr}
+ .stage-img{min-height:270px}
+ .net-grid{grid-template-columns:1fr 1fr}
+ .hud-strip{grid-template-columns:1fr 1fr}
+ .hud-cell{border-bottom:1px solid var(--line)}
+ .summary{position:static}
+ .hero-inner{padding-top:116px}
+ .hot-card{left:14px;right:14px;bottom:14px;max-width:none}
+ .interior img{height:480px}
+}
+@media(max-width:520px){
+ .net-grid,.frow{grid-template-columns:1fr}
+ .lab-out{grid-template-columns:1fr 1fr 1fr;gap:8px}
+ .out-cell b{font-size:15px}
+ .stage-info,.lab-panel,form,.summary{padding:26px 20px}
+ .hero-btns .btn{flex:1;justify-content:center;padding:14px 10px;font-size:13.5px;text-align:center}
+ .hero::after{background:linear-gradient(180deg,rgba(5,9,12,.72),rgba(5,9,12,.45) 45%,var(--bg) 98%)}
+ .hero-sub{text-shadow:0 1px 12px rgba(0,0,0,.9)}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#top">VOLT<b>IQ</b><span>ELECTRIC MOBILITY</span></a>
+  <div class="nav-links" id="navLinks">
+    <a href="#models">Models</a><a href="#lab">Charging Lab</a><a href="#inside">Interior</a>
+    <a href="#configure">Configure</a><a href="#network">Network</a><a href="#faq">FAQ</a>
+  </div>
+  <a class="nav-cta" href="#book">Book a Test Drive</a>
+  <button class="burger" id="burger" aria-label="Menu">☰</button>
+</nav>
+
+<header class="hero" id="top">
+  <img class="hero-img" id="heroImg" src="assets/img1.jpg" alt="VOLTIQ Aura S electric sedan with cyan light bar in a dark studio">
+  <div class="hero-inner">
+    <span class="hero-tag"><span class="pulse-dot"></span> AURA S · NOW BOOKING</span>
+    <h1><span class="thin">Drive the</span> <span class="glow">Current.</span></h1>
+    <p class="hero-sub">620 km on a single charge. 0–100 in 3.9 seconds. No fuel, no noise, no compromise — just pure electric torque the moment you touch the pedal.</p>
+    <div class="hero-btns">
+      <a class="btn" href="#models">Explore Models ↓</a>
+      <a class="btn ghost" href="#lab">Try the Charging Lab</a>
+    </div>
+  </div>
+  <div class="hud">
+    <div class="hud-strip">
+      <div class="hud-cell"><div class="num"><span data-count="620">0</span><i> km</i></div><div class="lbl">Max Range (WLTP)</div><div class="batt"><i data-w="92%"></i></div></div>
+      <div class="hud-cell"><div class="num"><span data-count="3.9" data-dec="1">0</span><i> s</i></div><div class="lbl">0–100 km/h</div><div class="batt"><i data-w="84%"></i></div></div>
+      <div class="hud-cell"><div class="num"><span data-count="18">0</span><i> min</i></div><div class="lbl">10–80% Fast Charge</div><div class="batt"><i data-w="76%"></i></div></div>
+      <div class="hud-cell"><div class="num"><span data-count="510">0</span><i> hp</i></div><div class="lbl">Dual Motor Power</div><div class="batt"><i data-w="88%"></i></div></div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+<section id="models">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">The Lineup</div>
+      <h2>Three cars.<br>One <em>electric</em> family.</h2>
+      <p>Pick a model to see it on stage — range, speed and charging compared live against the best in class.</p>
+    </div>
+    <div class="model-tabs" id="modelTabs"></div>
+    <div class="stage reveal">
+      <div class="stage-img">
+        <span class="stage-badge" id="stageBadge"></span>
+        <img id="img-aura" src="assets/img1.jpg" alt="VOLTIQ Aura S electric sedan">
+        <img id="img-terra" src="assets/img2.jpg" alt="VOLTIQ Terra X electric SUV on a wet city street at night">
+        <img id="img-pulse" src="assets/img3.jpg" alt="VOLTIQ Pulse compact electric hatchback in lime green">
+      </div>
+      <div class="stage-info">
+        <h3 id="mName"></h3>
+        <div class="type" id="mType"></div>
+        <p id="mDesc"></p>
+        <div class="spec" id="mSpecs"></div>
+        <div class="price-row">
+          <div><small>Starting from</small><span class="price" id="mPrice"></span></div>
+          <a class="btn" href="#configure" id="mConfigure">Configure Yours</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lab" id="lab">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Charging Lab</div>
+      <h2>How fast can<br>you <em>refill?</em></h2>
+      <p>Drag the sliders. See exactly how long a charge takes, what it costs, and how many days of driving you get — before you ever plug in.</p>
+    </div>
+    <div class="lab-grid">
+      <div class="lab-panel reveal">
+        <div class="slider-block">
+          <label>Current battery <b id="curLbl">20%</b></label>
+          <input type="range" id="curBatt" min="0" max="95" value="20" aria-label="Current battery percent">
+        </div>
+        <div class="slider-block">
+          <label>Charge up to <b id="tgtLbl">80%</b></label>
+          <input type="range" id="tgtBatt" min="30" max="100" value="80" aria-label="Target battery percent">
+        </div>
+        <div class="slider-block">
+          <label>Your daily drive <b id="kmLbl">45 km</b></label>
+          <input type="range" id="dailyKm" min="10" max="200" value="45" step="5" aria-label="Daily driving kilometres">
+        </div>
+        <div class="opt-group" style="margin:0">
+          <h4>Charger type</h4>
+          <div class="charger-btns" id="chargers">
+            <button class="chg" data-kw="7">Home Wallbox<small>7 kW AC</small></button>
+            <button class="chg active" data-kw="50">City Fast<small>50 kW DC</small></button>
+            <button class="chg" data-kw="150">Ultra Fast<small>150 kW DC</small></button>
+            <button class="chg" data-kw="350">VOLTIQ Hyper<small>350 kW DC</small></button>
+          </div>
+        </div>
+      </div>
+      <div class="lab-panel ring-wrap reveal">
+        <div class="ring">
+          <svg width="230" height="230" viewBox="0 0 230 230">
+            <defs><linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#00e5ff"/><stop offset="100%" stop-color="#b6ff2e"/>
+            </linearGradient></defs>
+            <circle class="track" cx="115" cy="115" r="100"></circle>
+            <circle class="prog" id="ringProg" cx="115" cy="115" r="100"></circle>
+          </svg>
+          <div class="ring-center"><div class="pct" id="ringPct">80%</div><small>Target charge</small></div>
+        </div>
+        <div class="lab-out">
+          <div class="out-cell"><b id="outTime">—</b><span>Charge time</span></div>
+          <div class="out-cell"><b id="outRange">—</b><span>Range added</span></div>
+          <div class="out-cell"><b id="outCost">—</b><span>Est. cost</span></div>
+        </div>
+        <p style="color:var(--muted);font-size:13.5px;line-height:1.65" id="outDays"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="inside">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Inside VOLTIQ</div>
+      <h2>A lounge that<br><em>moves.</em></h2>
+      <p>Tap the glowing points to explore the cabin — panoramic glass, a wall-to-wall display and seats that remember everyone.</p>
+    </div>
+    <div class="interior reveal">
+      <img src="assets/img4.jpg" alt="VOLTIQ interior with panoramic glass roof and wide curved dashboard display">
+      <button class="hotspot" style="top:16%;left:46%" data-hot="0" aria-label="Panoramic roof">1</button>
+      <button class="hotspot" style="top:56%;left:47%" data-hot="1" aria-label="Dashboard display">2</button>
+      <button class="hotspot" style="top:66%;left:22%" data-hot="2" aria-label="Seats">3</button>
+      <button class="hotspot" style="top:80%;left:72%" data-hot="3" aria-label="Ambient lighting">4</button>
+      <div class="hot-card"><h3 id="hotTitle"></h3><p id="hotText"></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="configure" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Configurator</div>
+      <h2>Build your<br><em>VOLTIQ.</em></h2>
+      <p>Every choice updates the price instantly. No hidden extras — what you build is what you pay.</p>
+    </div>
+    <div class="config-grid">
+      <div class="reveal">
+        <div class="opt-group"><h4>Model</h4><div class="opts" id="cfgModel"></div></div>
+        <div class="opt-group"><h4>Battery pack</h4><div class="opts" id="cfgBattery"></div></div>
+        <div class="opt-group"><h4>Exterior colour</h4><div class="swatches" id="cfgColor"></div>
+          <p class="mono" id="colorName" style="margin-top:12px;color:var(--cyan);font-size:13px"></p></div>
+        <div class="opt-group"><h4>Wheels</h4><div class="opts" id="cfgWheels"></div></div>
+        <div class="opt-group"><h4>VOLTIQ Pilot — driver assist</h4><div class="opts" id="cfgPilot"></div></div>
+      </div>
+      <aside class="summary reveal">
+        <h3>Your build</h3>
+        <div id="sumRows"></div>
+        <div class="sum-total"><span>Total</span><b id="sumTotal"></b></div>
+        <a class="btn" href="#book">Book This Build →</a>
+        <small class="note">Free home wallbox + 5-year battery warranty included</small>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="network" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Charging Network</div>
+      <h2>Charge anywhere.<br><em>Wait nowhere.</em></h2>
+      <p>One app, one card, every VOLTIQ station — live availability and automatic billing on every plug.</p>
+    </div>
+    <div class="net-grid" id="netGrid"></div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <div class="book-grid">
+      <div class="reveal">
+        <div class="eyebrow">Test Drive</div>
+        <h2 style="font-size:clamp(30px,5vw,48px);font-weight:800">Feel the torque<br><em style="font-style:normal;color:var(--lime)">yourself.</em></h2>
+        <ul class="book-points">
+          <li><b>01</b><span>45-minute drive on your own route — city streets and open road.</span></li>
+          <li><b>02</b><span>We bring the car to your door. Home, office, wherever you are.</span></li>
+          <li><b>03</b><span>Charging demo included — plug in, see the speed, ask anything.</span></li>
+          <li><b>04</b><span>Zero pressure. No sales talk, just the drive.</span></li>
+        </ul>
+      </div>
+      <form id="bookForm" class="reveal">
+        <div class="frow">
+          <div class="field"><label for="fName">Full name</label><input id="fName" required placeholder="Your name" autocomplete="name"></div>
+          <div class="field"><label for="fPhone">Phone / WhatsApp</label><input id="fPhone" required placeholder="03XX-XXXXXXX" autocomplete="tel"></div>
+        </div>
+        <div class="frow">
+          <div class="field"><label for="fModel">Model</label>
+            <select id="fModel"><option>Aura S — Sedan</option><option>Terra X — SUV</option><option>Pulse — Hatchback</option></select></div>
+          <div class="field"><label for="fCity">City</label>
+            <select id="fCity"><option>Karachi</option><option>Lahore</option><option>Islamabad</option><option>Rawalpindi</option><option>Faisalabad</option><option>Multan</option></select></div>
+        </div>
+        <div class="frow">
+          <div class="field"><label for="fDate">Preferred date</label><input type="date" id="fDate" required></div>
+          <div class="field"><label for="fTime">Time</label>
+            <select id="fTime"><option>10:00 AM</option><option>12:00 PM</option><option>2:00 PM</option><option>4:00 PM</option><option>6:00 PM</option></select></div>
+        </div>
+        <button class="btn" type="submit">Generate Booking Slip ⚡</button>
+        <div class="slip" id="slip">
+          <h4>⚡ TEST DRIVE BOOKED</h4>
+          <p id="slipText"></p>
+          <button class="btn ghost" type="button" id="copySlip">Copy Slip</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Questions</div>
+      <h2>Before you<br><em>plug in.</em></h2>
+    </div>
+    <div class="faq reveal" id="faqList"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#top">VOLT<b>IQ</b><span>ELECTRIC MOBILITY</span></a>
+        <p>Electric cars designed for real roads — long range, fast charging and a cabin you'll never want to leave.</p>
+      </div>
+      <div><h5>Models</h5><ul>
+        <li><a href="#models">Aura S — Sedan</a></li><li><a href="#models">Terra X — SUV</a></li><li><a href="#models">Pulse — Hatchback</a></li>
+      </ul></div>
+      <div><h5>Ownership</h5><ul>
+        <li><a href="#lab">Charging Lab</a></li><li><a href="#network">Charging Network</a></li><li><a href="#configure">Configurator</a></li><li><a href="#book">Test Drive</a></li>
+      </ul></div>
+      <div><h5>Visit</h5><ul>
+        <li><a href="#book">Karachi Experience Centre</a></li><li><a href="#book">Lahore Experience Centre</a></li><li><a href="#book">Islamabad Experience Centre</a></li>
+      </ul></div>
+    </div>
+    <div class="copy"><span>© 2026 VOLTIQ Motors</span><span>ZERO EMISSIONS · FULL CURRENT</span></div>
+  </div>
+</footer>
+
+<script>
+var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+function pkr(n){return "Rs "+n.toLocaleString("en-PK")}
+
+/* burger */
+$("#burger").onclick=function(){$("#navLinks").classList.toggle("open")};
+$$("#navLinks a").forEach(function(a){a.onclick=function(){$("#navLinks").classList.remove("open")}});
+
+/* marquee */
+var words="ZERO EMISSIONS ✦ <b>620 KM RANGE</b> ✦ 18-MIN FAST CHARGE ✦ <b>510 HP</b> ✦ PANORAMIC GLASS ✦ <b>5-YEAR BATTERY WARRANTY</b> ✦ ";
+$("#marquee").innerHTML=words.repeat(4);
+
+/* counters + battery bars */
+var counted=false;
+function runCounters(){ if(counted)return; counted=true;
+  $$("[data-count]").forEach(function(el){
+    var end=parseFloat(el.dataset.count),dec=parseInt(el.dataset.dec||0),t0=null;
+    function step(t){ if(!t0)t0=t; var p=Math.min((t-t0)/1600,1);
+      el.textContent=(end*(1-Math.pow(1-p,3))).toFixed(dec);
+      if(p<1)requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  });
+  $$(".batt i").forEach(function(b){b.style.width=b.dataset.w});
+}
+setTimeout(runCounters,350);
+
+/* hero parallax */
+var heroImg=$("#heroImg");
+document.querySelector(".hero").addEventListener("pointermove",function(e){
+  var x=(e.clientX/window.innerWidth-.5)*14, y=(e.clientY/window.innerHeight-.5)*8;
+  heroImg.style.transform="scale(1.06) translate("+(-x)+"px,"+(-y)+"px)";
+});
+
+/* reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+$$(".reveal").forEach(function(el){io.observe(el)});
+setTimeout(function(){$$(".reveal").forEach(function(el){el.classList.add("in")})},1400);
+
+/* MODELS */
+var MODELS=[
+ {id:"aura",name:"Aura S",type:"Flagship Sedan",badge:"⚡ 620 KM RANGE",
+  desc:"The flagship. A slippery, silent sedan built for long highways and longer glances — dual motors, air suspension and a cabin trimmed like a private lounge.",
+  price:18500000,specs:[["Range",620,"620 km",100],["0–100 km/h",3.9,"3.9 s",92],["Fast charge 10–80%",18,"18 min",88],["Power",510,"510 hp",95]]},
+ {id:"terra",name:"Terra X",type:"Family SUV",badge:"⚡ 7 SEATS · AWD",
+  desc:"Seven seats, all-wheel drive and room for everything. Terra X swallows school runs, road trips and rough roads without ever raising its voice.",
+  price:21900000,specs:[["Range",540,"540 km",87],["0–100 km/h",4.6,"4.6 s",80],["Fast charge 10–80%",22,"22 min",78],["Power",435,"435 hp",82]]},
+ {id:"pulse",name:"Pulse",type:"City Hatchback",badge:"⚡ CITY READY",
+  desc:"Small footprint, huge personality. Pulse threads through traffic, parks anywhere and charges overnight from a regular home socket.",
+  price:9850000,specs:[["Range",420,"420 km",68],["0–100 km/h",6.8,"6.8 s",58],["Fast charge 10–80%",26,"26 min",66],["Power",204,"204 hp",45]]}
+];
+var tabsEl=$("#modelTabs");
+MODELS.forEach(function(m,i){
+  var b=document.createElement("button");b.className="mtab"+(i===0?" active":"");b.textContent=m.name+" · "+m.type.split(" ").pop();
+  b.onclick=function(){showModel(i)};tabsEl.appendChild(b);
+});
+function showModel(i){
+  var m=MODELS[i];
+  $$(".mtab").forEach(function(t,j){t.classList.toggle("active",j===i)});
+  MODELS.forEach(function(mm){$("#img-"+mm.id).classList.toggle("on",mm.id===m.id)});
+  $("#stageBadge").textContent=m.badge;
+  $("#mName").textContent=m.name; $("#mType").textContent=m.type;
+  $("#mDesc").textContent=m.desc; $("#mPrice").textContent=pkr(m.price);
+  $("#mSpecs").innerHTML=m.specs.map(function(s){
+    return '<div class="spec-row"><span>'+s[0]+'</span><b>'+s[2]+'</b></div><div class="bar"><i style="width:0" data-w="'+s[3]+'"></i></div>';
+  }).join("");
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+    $$("#mSpecs .bar i").forEach(function(b){b.style.width=b.dataset.w+"%"});
+  })});
+  if(typeof cfg!=="undefined"&&cfg){cfg.model=i; renderCfg();}
+}
+showModel(0);
+
+/* CHARGING LAB */
+var BATTERY_KWH=82, RANGE_FULL=620, RATE=55, kw=50;
+var circ=2*Math.PI*100, ring=$("#ringProg");
+ring.style.strokeDasharray=circ;
+function fillSlider(el){var p=(el.value-el.min)/(el.max-el.min)*100;el.style.setProperty("--fill",p+"%")}
+function lab(){
+  var cur=+$("#curBatt").value, tgt=+$("#tgtBatt").value, km=+$("#dailyKm").value;
+  if(tgt<=cur){tgt=cur+5;$("#tgtBatt").value=tgt}
+  ["curBatt","tgtBatt","dailyKm"].forEach(function(id){fillSlider($("#"+id))});
+  $("#curLbl").textContent=cur+"%"; $("#tgtLbl").textContent=tgt+"%"; $("#kmLbl").textContent=km+" km";
+  var kwh=(tgt-cur)/100*BATTERY_KWH;
+  var hours=kwh/(kw*0.92);
+  var mins=Math.round(hours*60);
+  var rangeAdded=Math.round((tgt-cur)/100*RANGE_FULL);
+  var totalRange=Math.round(tgt/100*RANGE_FULL);
+  $("#ringPct").textContent=tgt+"%";
+  ring.style.strokeDashoffset=circ*(1-tgt/100);
+  $("#outTime").textContent=mins>=60?Math.floor(mins/60)+"h "+(mins%60)+"m":mins+" min";
+  $("#outRange").textContent="+"+rangeAdded+" km";
+  $("#outCost").textContent=pkr(Math.round(kwh*RATE/10)*10);
+  var days=(totalRange/km).toFixed(1);
+  $("#outDays").innerHTML="At <b style='color:#fff'>"+km+" km/day</b>, a "+tgt+"% charge ("+totalRange+" km) lasts about <b style='color:var(--lime)'>"+days+" days</b> of driving. That's roughly <b style='color:#fff'>"+pkr(Math.round(km/RANGE_FULL*BATTERY_KWH*RATE))+"</b> of electricity per day.";
+}
+["curBatt","tgtBatt","dailyKm"].forEach(function(id){$("#"+id).addEventListener("input",lab)});
+$$("#chargers .chg").forEach(function(b){b.onclick=function(){
+  $$("#chargers .chg").forEach(function(x){x.classList.remove("active")});
+  b.classList.add("active"); kw=+b.dataset.kw; lab();
+}});
+lab();
+
+/* INTERIOR HOTSPOTS */
+var HOT=[
+ ["Panoramic Glass Roof","One unbroken sheet of electrochromic glass. Tap to tint it on bright days, open it to the stars at night — with UV and heat protection built in."],
+ ["48\" Horizon Display","Navigation, media and vehicle controls on a single curved screen, with a dedicated passenger display for films and games on long drives."],
+ ["Memory Lounge Seats","Heated, ventilated and massaging — and they remember every driver. Step in, and the seat, mirrors and steering settle into your position."],
+ ["Ambient Light Shell","256 colours flowing through the doors and console, reacting to drive mode, music and incoming calls. Your cabin, your atmosphere."]
+];
+function showHot(i){
+  $$(".hotspot").forEach(function(h,j){h.classList.toggle("active",j===i)});
+  $("#hotTitle").textContent=HOT[i][0]; $("#hotText").textContent=HOT[i][1];
+}
+$$(".hotspot").forEach(function(h){h.onclick=function(){showHot(+h.dataset.hot)}});
+showHot(1);
+
+/* CONFIGURATOR */
+var BATTERIES=[["Standard · 62 kWh","420 km range",0],["Long Range · 82 kWh","620 km range",1450000],["Performance · 95 kWh","580 km · 3.9 s",2600000]];
+var COLORS=[["Glacier Teal","#5f8a94",0],["Midnight Graphite","#2b3138",0],["Lime Pulse","#a8e10c",180000],["Pearl White","#e8ecec",120000],["Solar Copper","#b06a3b",240000]];
+var WHEELS=[["19\" Aero",0],["20\" Turbine",320000],["21\" Forged Sport",540000]];
+var PILOT=[["Standard Assist",0],["VOLTIQ Pilot Pro",890000]];
+var cfg={model:0,battery:1,color:0,wheels:0,pilot:0};
+
+function optButtons(el,items,getLabel,onPick){
+  el.innerHTML="";
+  items.forEach(function(it,i){
+    var b=document.createElement("button");b.className="opt";b.innerHTML=getLabel(it);
+    b.onclick=function(){onPick(i)};el.appendChild(b);
+  });
+}
+function markActive(el,idx){Array.prototype.forEach.call(el.children,function(c,j){c.classList.toggle("active",j===idx)})}
+function renderCfg(){
+  optButtons($("#cfgModel"),MODELS,function(m){return m.name+"<small>"+pkr(m.price)+"</small>"},function(i){cfg.model=i;showModel(i)});
+  optButtons($("#cfgBattery"),BATTERIES,function(b){return b[0]+"<small>"+b[1]+(b[2]?" · +"+pkr(b[2]):" · Included")+"</small>"},function(i){cfg.battery=i;renderCfg()});
+  optButtons($("#cfgWheels"),WHEELS,function(w){return w[0]+"<small>"+(w[1]?"+"+pkr(w[1]):"Included")+"</small>"},function(i){cfg.wheels=i;renderCfg()});
+  optButtons($("#cfgPilot"),PILOT,function(p){return p[0]+"<small>"+(p[1]?"+"+pkr(p[1]):"Included")+"</small>"},function(i){cfg.pilot=i;renderCfg()});
+  var sw=$("#cfgColor");sw.innerHTML="";
+  COLORS.forEach(function(c,i){
+    var b=document.createElement("button");b.className="swatch";b.style.background=c[1];
+    b.setAttribute("aria-label",c[0]);b.onclick=function(){cfg.color=i;renderCfg()};sw.appendChild(b);
+  });
+  markActive($("#cfgModel"),cfg.model);markActive($("#cfgBattery"),cfg.battery);
+  markActive($("#cfgWheels"),cfg.wheels);markActive($("#cfgPilot"),cfg.pilot);
+  markActive(sw,cfg.color);
+  $("#colorName").textContent=COLORS[cfg.color][0]+(COLORS[cfg.color][2]?" · +"+pkr(COLORS[cfg.color][2]):" · Included");
+  var m=MODELS[cfg.model];
+  var rows=[[m.name+" ("+m.type+")",m.price],[BATTERIES[cfg.battery][0],BATTERIES[cfg.battery][2]],
+    [COLORS[cfg.color][0],COLORS[cfg.color][2]],[WHEELS[cfg.wheels][0]+" wheels",WHEELS[cfg.wheels][1]],
+    [PILOT[cfg.pilot][0],PILOT[cfg.pilot][1]]];
+  $("#sumRows").innerHTML=rows.map(function(r){
+    return '<div class="sum-row"><span>'+r[0]+'</span><b>'+(r[1]?pkr(r[1]):"Included")+'</b></div>';
+  }).join("");
+  var total=rows.reduce(function(s,r){return s+r[1]},0);
+  $("#sumTotal").textContent=pkr(total);
+  $("#fModel").selectedIndex=cfg.model;
+}
+renderCfg();
+
+/* NETWORK */
+var NET=[
+ ["Karachi — Clifton","Flagship Hyper station with lounge, café and 12 bays on the sea-facing boulevard.","350 kW · 12 bays"],
+ ["Lahore — Gulberg","City-centre fast charging with valet parking and a VOLTIQ experience studio.","150 kW · 10 bays"],
+ ["Islamabad — Blue Area","Government-district hub, open 24/7 with solar canopy and battery storage.","150 kW · 8 bays"],
+ ["Motorway M-2 Stops","Hyper chargers every 120 km — coffee, charge, back on the road in 18 minutes.","350 kW · 6 bays each"]
+];
+$("#netGrid").innerHTML=NET.map(function(n){
+  return '<div class="net-card reveal in"><div class="bolt">⚡</div><h3>'+n[0]+'</h3><p>'+n[1]+'</p><span class="kw">'+n[2]+'</span></div>';
+}).join("");
+
+/* FAQ */
+var FAQ=[
+ ["How long does charging really take at home?","With the free 7 kW wallbox, an overnight charge takes you from 20% to 80% in about 7 hours — plug in at dinner, leave full in the morning. On a VOLTIQ Hyper station, the same charge takes around 18 minutes."],
+ ["What is the battery warranty?","Every VOLTIQ comes with a 5-year / 200,000 km battery warranty. If capacity ever drops below 70%, we repair or replace the pack free of charge."],
+ ["Can I charge at non-VOLTIQ stations?","Yes. All models use the standard CCS2 connector, so any public fast charger works. The VOLTIQ app shows third-party stations alongside ours."],
+ ["What does a full charge cost?","At home electricity rates, a full 82 kWh charge costs roughly Rs 4,500 for up to 620 km — about Rs 7 per kilometre, a fraction of petrol. Try the Charging Lab above for your own numbers."],
+ ["Is a home wallbox included?","Yes — every car includes a free 7 kW wallbox with standard installation, plus a portable charger for regular sockets when you travel."]
+];
+$("#faqList").innerHTML=FAQ.map(function(f){
+  return "<details><summary>"+f[0]+"</summary><p>"+f[1]+"</p></details>";
+}).join("");
+
+/* BOOKING */
+var dateEl=$("#fDate");
+dateEl.min=new Date().toISOString().split("T")[0];
+$("#bookForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var code="VLT-"+Math.random().toString(36).slice(2,7).toUpperCase();
+  var d=new Date(dateEl.value+"T00:00:00");
+  var nice=d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  $("#slipText").textContent=
+    "Booking ref : "+code+"\n"+
+    "Name        : "+$("#fName").value.trim()+"\n"+
+    "Phone       : "+$("#fPhone").value.trim()+"\n"+
+    "Model       : "+$("#fModel").value+"\n"+
+    "City        : "+$("#fCity").value+"\n"+
+    "Date        : "+nice+" at "+$("#fTime").value+"\n"+
+    "We will call to confirm and bring the car to you.";
+  $("#slip").classList.add("show");
+  $("#slip").scrollIntoView({behavior:"smooth",block:"center"});
+});
+$("#copySlip").onclick=function(){
+  var t="VOLTIQ TEST DRIVE\n"+$("#slipText").textContent;
+  if(navigator.clipboard){navigator.clipboard.writeText(t)}
+  this.textContent="Copied ✓";
+  var b=this;setTimeout(function(){b.textContent="Copy Slip"},2000);
+};
+</script>
+</body>
+</html>
